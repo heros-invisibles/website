@@ -1,0 +1,28 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# macOS
+.DS_Store
+
+# netlify
+.netlify/
+
+# Instagram screenshots (reference material, not part of the site)
+posts/
+
+# Original image files (optimized copies live in src/assets/)
+/IMG_2671.PNG
+/image0.png
+/image1 (1).jpeg
+/4E45D23B-2F14-40FF-9750-39D75DB38B41.JPG

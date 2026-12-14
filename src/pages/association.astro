@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Todo from '../components/Todo.astro';
+import hugo from '../assets/hugo.jpg';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title="L’association"
+  description="Héros Invisibles est née d’une promesse faite à Hugo : aider à faire comprendre que la bipolarité et les maladies psychiques existent."
+>
+  <header class="page-header">
+    <div class="container">
+      <h1>L’association</h1>
+      <p class="lead">Une association pour briser le silence autour de la bipolarité et de la santé mentale.</p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="hugo-title">
+    <div class="container hugo">
+      <figure class="hugo__photo">
+        <Image src={hugo} alt="Portrait en noir et blanc d’Hugo, souriant, un verre à la main." width={520} />
+      </figure>
+      <div class="hugo__text">
+        <h2 id="hugo-title">Pour Hugo</h2>
+        <p>
+          Hugo avait 27 ans. Il aimait le basket, la nature, sa famille, ses amis. Il était aussi atteint d’un trouble
+          bipolaire, portant en lui une bataille que beaucoup ne voyaient pas.<br />
+          Sa maladie, malheureusement, l’a emporté.
+        </p>
+        <p>
+          « Héros invisibles », c’est la concrétisation d’une promesse que je lui ai faite : celle d’aider, à ma
+          manière, à faire comprendre que ces maladies existent.<br />
+          Une association pour briser le silence autour de la bipolarité et de la santé mentale.
+        </p>
+        <p>Pour Hugo, et pour tous les héros invisibles qui se battent chaque jour en silence 🤍</p>
+        <p class="signature">— Julie, sa sœur et fondatrice de Héros Invisibles</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--jaune" aria-labelledby="mission-title">
+    <div class="narrow prose">
+      <h2 id="mission-title">Notre mission</h2>
+      <ul>
+        <li><strong>Sensibiliser</strong> au trouble bipolaire et, plus largement, à la santé mentale.</li>
+        <li><strong>Rassembler</strong> autour du sport, avec une course à pied chaque année en Savoie.</li>
+        <li><strong>Briser le silence</strong> et lutter contre les idées reçues qui isolent les personnes concernées et leurs proches.</li>
+      </ul>
+      <p><Todo label="présentation de l’association et de l’équipe à rédiger" /></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="aide-title">
+    <div class="narrow">
+      <div class="card help-card">
+        <h2 id="aide-title">Vous traversez une période difficile ?</h2>
+        <p>
+          Vous n’êtes pas seul·e. Le <a href="tel:3114"><strong>3114</strong></a>, numéro national de prévention
+          du suicide, répond gratuitement 24h/24 et 7j/7, à vous comme à vos proches. En cas d’urgence vitale,
+          appelez le <a href="tel:15">15</a> ou le <a href="tel:112">112</a>.
+        </p>
+        <p><a href="/comprendre-la-bipolarite#ressources">Voir d’autres ressources d’aide →</a></p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/course">Découvrir la course</a>
+        <a class="btn btn--don" href={site.links.donation}>Soutenir l’association</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hugo {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .hugo__photo {
+    margin: 0;
+  }
+  .hugo__photo :global(img) {
+    border-radius: var(--radius);
+  }
+  .hugo__text p {
+    font-size: 1.15rem;
+  }
+  .signature {
+    font-family: var(--font-hand);
+    font-size: 1.7rem !important;
+    color: var(--c-vert-text);
+  }
+  .help-card {
+    border-left: 6px solid var(--c-vert);
+  }
+  @media (max-width: 800px) {
+    .hugo {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

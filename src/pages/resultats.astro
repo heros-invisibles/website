@@ -1,0 +1,21 @@
+---
+// Placeholder until the Perf Event results page URL is known (see src/config/site.ts).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCurrentEdition, formatDate } from '../lib/edition';
+
+const edition = await getCurrentEdition();
+---
+
+<BaseLayout title="Résultats">
+  <header class="page-header">
+    <div class="container">
+      <h1>Résultats</h1>
+      <p class="lead">Les résultats seront publiés ici après la course du {formatDate(edition.data.date)}.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="narrow">
+      <p><a href="/course">← Retour à la course</a></p>
+    </div>
+  </section>
+</BaseLayout>

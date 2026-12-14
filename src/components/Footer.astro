@@ -1,0 +1,105 @@
+---
+import { nav, site } from '../config/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <p class="footer__name">{site.name}</p>
+      <p class="hand">{site.tagline}</p>
+      <p>
+        <a href={site.social.instagram} rel="noopener" target="_blank">Instagram @heros.invisibles</a>
+      </p>
+      <p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+    </div>
+
+    <nav aria-label="Plan du site">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href={site.links.donation}>Faire un don</a></li>
+      </ul>
+    </nav>
+
+    <aside class="help" aria-labelledby="help-title">
+      <p id="help-title" class="help__title">Besoin d’aide ?</p>
+      <p>
+        Si vous avez des idées suicidaires ou êtes inquiet pour un proche, appelez le{' '}
+        <a href="tel:3114"><strong>3114</strong></a>, numéro national de prévention du suicide, gratuit, 24h/24
+        et 7j/7.
+      </p>
+      <p>En cas d’urgence vitale : <a href="tel:15">15</a> ou <a href="tel:112">112</a>.</p>
+    </aside>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>© {year} {site.name}</p>
+    <ul>
+      <li><a href="/mentions-legales">Mentions légales</a></li>
+      <li><a href="/confidentialite">Confidentialité</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--c-sapin);
+    color: var(--c-creme);
+    padding-top: 3.5rem;
+    margin-top: 0;
+  }
+  .footer a {
+    color: var(--c-creme);
+  }
+  .footer__grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .footer__name {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .footer .hand {
+    color: var(--c-jaune);
+  }
+  .footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .footer nav li {
+    margin-bottom: 0.4rem;
+  }
+  .help {
+    background: rgb(255 255 255 / 0.08);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+  }
+  .help__title {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .help p:last-child {
+    margin-bottom: 0;
+  }
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid rgb(252 251 242 / 0.2);
+    margin-top: 2.5rem;
+    padding-block: 1.25rem;
+    font-size: 0.9rem;
+  }
+  .footer__bottom p {
+    margin: 0;
+  }
+  .footer__bottom ul {
+    display: flex;
+    gap: 1.25rem;
+  }
+</style>

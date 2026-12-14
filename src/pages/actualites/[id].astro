@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../lib/edition';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('news', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: CollectionEntry<'news'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article>
+    <header class="page-header">
+      <div class="narrow">
+        <p class="eyebrow">{formatDate(post.data.date)}</p>
+        <h1>{post.data.title}</h1>
+      </div>
+    </header>
+    <div class="section narrow prose">
+      {
+        post.data.cover && (
+          <Image src={post.data.cover} alt={post.data.coverAlt ?? ''} width={760} class="cover" />
+        )
+      }
+      <Content />
+      <p><a href="/actualites">← Toutes les actualités</a></p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .cover {
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    max-height: 520px;
+    width: auto;
+    margin-inline: auto;
+  }
+</style>

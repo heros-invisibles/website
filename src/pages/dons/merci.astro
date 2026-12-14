@@ -1,0 +1,27 @@
+---
+// Return page after a donation on Monetico (redirect URL to configure on their side).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../config/site';
+---
+
+<BaseLayout title="Merci pour votre don">
+  <header class="page-header">
+    <div class="container">
+      <p class="hand">Merci 🤍</p>
+      <h1>Merci pour votre don</h1>
+      <p class="lead">Votre soutien aide à briser le silence autour de la bipolarité et de la santé mentale.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="narrow">
+      <p>
+        Pour suivre nos actions, retrouvez-nous sur{' '}
+        <a href={site.social.instagram} rel="noopener" target="_blank">Instagram</a>.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/course">Découvrir la course</a>
+        <a class="btn btn--outline" href="/">Retour à l’accueil</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+// Placeholder until the Perf Event registration URL is known (see src/config/site.ts).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+import { getCurrentEdition, formatDate } from '../lib/edition';
+
+const edition = await getCurrentEdition();
+---
+
+<BaseLayout title="Inscription">
+  <header class="page-header">
+    <div class="container">
+      <h1>Inscription</h1>
+      <p class="lead">
+        Les inscriptions pour la course du {formatDate(edition.data.date)} ouvriront prochainement.
+      </p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="narrow">
+      <p>
+        L’inscription se fera en ligne auprès de notre partenaire de chronométrage. Suivez-nous sur{' '}
+        <a href={site.social.instagram} rel="noopener" target="_blank">Instagram</a> pour être prévenu·e de
+        l’ouverture.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/course">Voir les infos de la course</a>
+        <a class="btn btn--outline" href="/course/reglement">Lire le règlement</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

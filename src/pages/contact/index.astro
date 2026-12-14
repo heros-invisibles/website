@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../config/site';
+---
+
+<BaseLayout title="Contact" description="Contacter l’association Héros Invisibles.">
+  <header class="page-header">
+    <div class="container">
+      <h1>Contact</h1>
+      <p class="lead">Une question sur la course, l’association ou un partenariat ? Écrivez-nous.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="narrow">
+      <!-- Netlify Forms: handled automatically once deployed on Netlify -->
+      <form class="form" name="contact" method="POST" action="/contact/merci" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="visually-hidden">
+          <label>Ne pas remplir : <input name="bot-field" /></label>
+        </p>
+
+        <label for="name">Nom</label>
+        <input id="name" name="name" type="text" autocomplete="name" required />
+
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+
+        <label for="subject">Sujet</label>
+        <select id="subject" name="subject">
+          <option>La course</option>
+          <option>L’association</option>
+          <option>Partenariat</option>
+          <option>Demande de retrait d’une photo</option>
+          <option>Autre</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+
+        <p class="form__privacy">
+          Vos données sont utilisées uniquement pour répondre à votre message. Voir notre{' '}
+          <a href="/confidentialite">politique de confidentialité</a>.
+        </p>
+
+        <button class="btn btn--primary" type="submit">Envoyer</button>
+      </form>
+
+      <p class="alt-contact">
+        Vous pouvez aussi nous écrire à <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> ou nous
+        suivre sur <a href={site.social.instagram} rel="noopener" target="_blank">Instagram</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .form {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .form label {
+    font-weight: 600;
+    margin-top: 0.8rem;
+  }
+  .form input,
+  .form select,
+  .form textarea {
+    font: inherit;
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid rgb(63 94 74 / 0.45);
+    border-radius: 10px;
+    background: #fff;
+  }
+  .form button {
+    justify-self: start;
+    margin-top: 1rem;
+    cursor: pointer;
+  }
+  .form__privacy {
+    font-size: 0.9rem;
+    color: var(--c-encre-soft);
+    margin-top: 1rem;
+  }
+  .alt-contact {
+    margin-top: 2.5rem;
+  }
+</style>

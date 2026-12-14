@@ -1,0 +1,9 @@
+---
+/** Visible marker for information the association still has to provide. */
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<span class="todo">[À compléter : {label}]</span>

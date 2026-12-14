@@ -1,0 +1,113 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Todo from '../../components/Todo.astro';
+import { site } from '../../config/site';
+import { getCurrentEdition, formatDate } from '../../lib/edition';
+
+const edition = await getCurrentEdition();
+const { date, city, department, startLocation, distances, registrationOpen } = edition.data;
+const { Content } = await render(edition);
+---
+
+<BaseLayout
+  title={`La course ${edition.data.year}`}
+  description={`Course Héros Invisibles le ${formatDate(date)} à ${city} : ${distances.map((d) => d.label).join(' et ')}.`}
+>
+  <header class="page-header">
+    <div class="container">
+      <p class="eyebrow">Édition {edition.data.year}</p>
+      <h1>La course Héros Invisibles</h1>
+      <p class="lead">
+        <strong>{formatDate(date)}</strong> à {city}, {department}.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={site.links.registration}>
+          {registrationOpen ? 'S’inscrire' : 'Inscriptions bientôt ouvertes'}
+        </a>
+        <a class="btn btn--outline" href="/course/reglement">Lire le règlement</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="narrow prose">
+      <Content />
+    </div>
+  </section>
+
+  <section class="section section--jaune" aria-labelledby="distances-title">
+    <div class="container">
+      <h2 id="distances-title">Les distances</h2>
+      <div class="grid">
+        {
+          distances.map((d) => (
+            <article class="card distance">
+              <h3>{d.label}</h3>
+              <dl>
+                <dt>Heure de départ</dt>
+                <dd>{d.startTime ?? <Todo label="heure" />}</dd>
+                <dt>Tarif</dt>
+                <dd>{d.price ?? <Todo label="tarif" />}</dd>
+                <dt>Dénivelé</dt>
+                <dd>{d.elevation ?? <Todo label="dénivelé" />}</dd>
+                <dt>Âge minimum</dt>
+                <dd>{d.minAge ?? <Todo label="âge" />}</dd>
+              </dl>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="parcours-title">
+    <div class="container">
+      <h2 id="parcours-title">Les parcours</h2>
+      <div class="map-placeholder">
+        <p>La carte des parcours sera affichée ici dès que les tracés GPX seront disponibles.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--jaune" aria-labelledby="infos-title">
+    <div class="narrow prose">
+      <h2 id="infos-title">Infos pratiques</h2>
+      <ul>
+        <li><strong>Départ et arrivée :</strong> {startLocation ?? <Todo label="lieu exact à La Ravoire" />}</li>
+        <li><strong>Retrait des dossards :</strong> <Todo label="lieu et horaires" /></li>
+        <li><strong>Accès et parking :</strong> <Todo label="informations d’accès" /></li>
+        <li><strong>Ravitaillements :</strong> <Todo label="emplacements" /></li>
+        <li><strong>Vestiaires et consignes :</strong> <Todo label="à préciser" /></li>
+      </ul>
+      <p>
+        Les résultats seront publiés après la course sur la page <a href={site.links.results}>Résultats</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .distance dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 1rem;
+    margin: 0;
+  }
+  .distance dt {
+    font-weight: 600;
+  }
+  .distance dd {
+    margin: 0;
+  }
+  .map-placeholder {
+    border: 2px dashed rgb(63 94 74 / 0.4);
+    border-radius: var(--radius);
+    min-height: 280px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 2rem;
+    color: var(--c-encre-soft);
+  }
+</style>

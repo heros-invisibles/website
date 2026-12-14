@@ -1,0 +1,190 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import logo from '../assets/logo.png';
+import maillot from '../assets/maillot.jpg';
+import { site } from '../config/site';
+import { getCurrentEdition, formatDate } from '../lib/edition';
+import { getCollection } from 'astro:content';
+
+const edition = await getCurrentEdition();
+const { date, city, department, distances } = edition.data;
+
+const latestNews = (await getCollection('news', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="hand hero__tagline">{site.tagline}</p>
+        <h1>Briser le silence autour de la bipolarité, une foulée après l’autre.</h1>
+        <p class="lead">
+          Héros Invisibles organise des courses à pied en Savoie pour faire connaître le trouble bipolaire et
+          la santé mentale. Pour Hugo, et pour tous les héros invisibles qui se battent chaque jour en silence.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/course">Découvrir la course</a>
+          <a class="btn btn--outline" href="/comprendre-la-bipolarite">Comprendre la bipolarité</a>
+        </div>
+      </div>
+      <div class="hero__logo">
+        <Image src={logo} alt="Logo Héros Invisibles : un homme barbu lit un livre, installé dans un cerveau rose, un chat endormi à ses côtés." width={440} height={440} loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sapin save-the-date" aria-labelledby="std-title">
+    <div class="container std__inner">
+      <div>
+        <p class="eyebrow">Save the date</p>
+        <h2 id="std-title">{formatDate(date)}</h2>
+        <p class="std__place">{city} — {department}</p>
+        <ul class="std__distances">
+          {distances.map((d) => <li>{d.label}</li>)}
+        </ul>
+        <p class="std__countdown" data-date={date.toISOString()} hidden></p>
+        <div class="btn-row">
+          <a class="btn btn--light" href={site.links.registration}>S’inscrire</a>
+          <a class="btn btn--outline" href="/course">Infos pratiques</a>
+        </div>
+      </div>
+      <Image src={maillot} alt="Dos d’une personne portant le débardeur jaune pâle floqué « Héros Invisibles » en lettres vertes." width={420} class="std__photo" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid">
+      <article class="card">
+        <h3>Courir</h3>
+        <p>Deux distances, 5 km et 10 km, ouvertes à toutes et à tous, débutants comme confirmés.</p>
+        <a href="/course">Voir la course →</a>
+      </article>
+      <article class="card">
+        <h3>Comprendre</h3>
+        <p>Le trouble bipolaire touche environ 1 à 2,5 % de la population. En parler, c’est déjà aider.</p>
+        <a href="/comprendre-la-bipolarite">En savoir plus →</a>
+      </article>
+      <article class="card">
+        <h3>Soutenir</h3>
+        <p>Vos dons aident l’association à organiser ses actions de sensibilisation.</p>
+        <a href={site.links.donation}>Faire un don →</a>
+      </article>
+    </div>
+  </section>
+
+  {
+    latestNews.length > 0 && (
+      <section class="section section--jaune">
+        <div class="container">
+          <h2>Actualités</h2>
+          <div class="grid">
+            {latestNews.map((post) => (
+              <article class="card">
+                <p class="eyebrow">{formatDate(post.data.date)}</p>
+                <h3>
+                  <a href={`/actualites/${post.id}`}>{post.data.title}</a>
+                </h3>
+                <p>{post.data.description}</p>
+              </article>
+            ))}
+          </div>
+          <p><a href="/actualites">Toutes les actualités →</a></p>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<script>
+  const el = document.querySelector<HTMLElement>('.std__countdown');
+  if (el?.dataset.date) {
+    const days = Math.ceil((new Date(el.dataset.date).getTime() - Date.now()) / 86_400_000);
+    if (days > 1) {
+      el.textContent = `Plus que ${days} jours avant le départ !`;
+      el.hidden = false;
+    }
+  }
+</script>
+
+<style>
+  .hero {
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+  }
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--gap);
+    align-items: center;
+  }
+  .hero__tagline {
+    color: var(--c-vert-text);
+    margin-bottom: 0.4rem;
+  }
+  .hero__logo {
+    justify-self: center;
+  }
+  .save-the-date h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+  .save-the-date h2::first-letter {
+    text-transform: uppercase;
+  }
+  .std__inner {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--gap);
+    align-items: center;
+  }
+  .std__place {
+    font-size: 1.25rem;
+  }
+  .std__distances {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0;
+  }
+  .std__distances li {
+    border: 2px solid var(--c-creme);
+    border-radius: 999px;
+    padding: 0.35rem 1.1rem;
+    font-weight: 600;
+  }
+  .std__countdown {
+    font-family: var(--font-hand);
+    font-size: 1.7rem;
+    color: var(--c-jaune);
+  }
+  .std__photo {
+    border-radius: var(--radius);
+    justify-self: center;
+    max-height: 480px;
+    width: auto;
+  }
+  .btn--light {
+    background: var(--c-creme);
+    color: var(--c-sapin-dark);
+  }
+  .btn--light:hover {
+    background: var(--c-jaune);
+    color: var(--c-sapin-dark);
+  }
+  .save-the-date .btn--outline {
+    color: var(--c-creme);
+  }
+  @media (max-width: 800px) {
+    .hero__inner,
+    .std__inner {
+      grid-template-columns: 1fr;
+    }
+    .hero__logo {
+      order: -1;
+      max-width: 260px;
+    }
+  }
+</style>

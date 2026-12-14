@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Todo from '../components/Todo.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout title="Confidentialité">
+  <header class="page-header">
+    <div class="container">
+      <h1>Politique de confidentialité</h1>
+      <p class="lead">Version provisoire, à faire relire avant la mise en ligne.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="narrow prose">
+      <h2>Cookies</h2>
+      <p>
+        Ce site n’utilise aucun cookie publicitaire ni de traçage. Les vidéos intégrées (YouTube, Vimeo) ne sont
+        chargées qu’après un clic de votre part.
+      </p>
+
+      <h2>Formulaire de contact</h2>
+      <p>
+        Les informations saisies (nom, e-mail, message) servent uniquement à vous répondre. Elles ne sont ni
+        vendues ni transmises à des tiers. <Todo label="durée de conservation" />
+      </p>
+
+      <h2>Inscriptions et dons</h2>
+      <p>
+        Les inscriptions à la course et les dons sont gérés par nos prestataires, sur leurs propres pages
+        sécurisées. Ce site ne collecte aucune donnée de paiement. <Todo label="noms et liens vers les politiques des prestataires" />
+      </p>
+
+      <h2>Droit à l’image</h2>
+      <p>
+        Des photos sont prises lors de la course. Pour demander le retrait d’une photo vous concernant, écrivez à{' '}
+        <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> ou utilisez le
+        <a href="/contact">formulaire de contact</a>.
+      </p>
+
+      <h2>Vos droits</h2>
+      <p>
+        Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et de suppression de vos
+        données. Pour l’exercer : <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>. Vous pouvez
+        également adresser une réclamation à la CNIL (cnil.fr).
+      </p>
+    </div>
+  </section>
+</BaseLayout>

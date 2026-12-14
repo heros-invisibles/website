@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Todo from '../../components/Todo.astro';
+import { site } from '../../config/site';
+---
+
+<BaseLayout title="Règlement de la course">
+  <header class="page-header">
+    <div class="container">
+      <h1>Règlement de la course</h1>
+      <p class="lead">Version provisoire : le règlement définitif sera publié avant l’ouverture des inscriptions.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="narrow prose">
+      <h2>1. Organisation</h2>
+      <p>La course est organisée par l’association {site.name}. <Todo label="coordonnées de l’organisateur" /></p>
+
+      <h2>2. Épreuves</h2>
+      <p>Deux épreuves sont proposées : une course de 5 km et une course de 10 km. <Todo label="horaires, catégories d’âge" /></p>
+
+      <h2>3. Conditions de participation</h2>
+      <p><Todo label="licence ou PPS, certificat médical, âge minimum" /></p>
+
+      <h2>4. Inscriptions</h2>
+      <p>Les inscriptions se font en ligne via notre partenaire de chronométrage. <Todo label="tarifs, date limite, remboursements" /></p>
+
+      <h2>5. Droit à l’image</h2>
+      <p>
+        Un photographe sera présent lors de l’événement. <Todo label="clause de droit à l’image (usages, durée, droit de retrait)" />
+      </p>
+      <p>
+        Pour demander le retrait d’une photo vous concernant, écrivez à{' '}
+        <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+      </p>
+
+      <h2>6. Sécurité et assurance</h2>
+      <p><Todo label="assurance responsabilité civile, secours, sécurité du parcours" /></p>
+    </div>
+  </section>
+</BaseLayout>

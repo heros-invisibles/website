@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../lib/edition';
+
+const posts = (await getCollection('news', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<BaseLayout title="Actualités" description="Les dernières nouvelles de l’association Héros Invisibles.">
+  <header class="page-header">
+    <div class="container">
+      <h1>Actualités</h1>
+      <p class="lead">Les nouvelles de l’association et de la course.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container grid">
+      {
+        posts.map((post) => (
+          <article class="card post">
+            {post.data.cover && (
+              <Image src={post.data.cover} alt={post.data.coverAlt ?? ''} width={600} class="post__cover" />
+            )}
+            <p class="eyebrow">{formatDate(post.data.date)}</p>
+            <h2 class="post__title">
+              <a href={`/actualites/${post.id}`}>{post.data.title}</a>
+            </h2>
+            <p>{post.data.description}</p>
+          </article>
+        ))
+      }
+      {posts.length === 0 && <p>Aucune actualité pour le moment.</p>}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .post__cover {
+    border-radius: calc(var(--radius) - 4px);
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+  .post__title {
+    font-size: 1.35rem;
+  }
+  .post__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .post__title a:hover {
+    text-decoration: underline;
+  }
+</style>
