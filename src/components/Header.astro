@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
+import ActionButton from './ActionButton.astro';
 import { nav, site } from '../config/site';
 
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -11,7 +12,7 @@ const isActive = (href: string) =>
 <header class="header">
   <div class="container header__inner">
     <a href="/" class="brand" aria-label={`${site.name}, accueil`}>
-      <Image src={logo} alt="" width={56} height={56} loading="eager" />
+      <Image src={logo} alt="" width={84} height={84} densities={[1, 2]} loading="eager" class="brand__logo" />
       <span>{site.name}</span>
     </a>
 
@@ -32,7 +33,7 @@ const isActive = (href: string) =>
           ))
         }
       </ul>
-      <a class="btn btn--don nav__don" href={site.links.donation}>Faire un don</a>
+      <ActionButton action="donation" label="Faire un don" variant="don" size="sm" class="nav__don" />
     </nav>
   </div>
 </header>
@@ -61,6 +62,10 @@ const isActive = (href: string) =>
     justify-content: space-between;
     gap: 1rem;
     padding-block: 0.5rem;
+  }
+  .brand__logo {
+    width: 84px;
+    height: 84px;
   }
   .brand {
     display: flex;
@@ -96,10 +101,6 @@ const isActive = (href: string) =>
   .nav ul a[aria-current='page'] {
     color: var(--c-vert-text);
     border-bottom-color: var(--c-vert);
-  }
-  .nav__don {
-    padding: 0.55em 1.1em;
-    font-size: 0.9rem;
   }
   .menu-toggle {
     display: none;

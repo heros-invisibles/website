@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import logo from '../assets/logo.png';
 import maillot from '../assets/maillot.jpg';
+import ActionButton from '../components/ActionButton.astro';
 import { site } from '../config/site';
 import { getCurrentEdition, formatDate } from '../lib/edition';
 import { getCollection } from 'astro:content';
@@ -47,7 +48,7 @@ const latestNews = (await getCollection('news', ({ data }) => !data.draft))
         </ul>
         <p class="std__countdown" data-date={date.toISOString()} hidden></p>
         <div class="btn-row">
-          <a class="btn btn--light" href={site.links.registration}>S’inscrire</a>
+          <ActionButton action="registration" label="S’inscrire" variant="light" />
           <a class="btn btn--outline" href="/course">Infos pratiques</a>
         </div>
       </div>
@@ -70,7 +71,7 @@ const latestNews = (await getCollection('news', ({ data }) => !data.draft))
       <article class="card">
         <h3>Soutenir</h3>
         <p>Vos dons aident l’association à organiser ses actions de sensibilisation.</p>
-        <a href={site.links.donation}>Faire un don →</a>
+        <ActionButton action="donation" label="Faire un don" variant="don" />
       </article>
     </div>
   </section>

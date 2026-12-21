@@ -5,10 +5,13 @@ Dernière mise à jour : 14 décembre 2026.
 ## L'association
 
 - **Nom** : Héros Invisibles.
+- **Nom de la course** : la Course des Héros.
 - **Mission** : briser le silence autour de la bipolarité et de la santé mentale, en organisant des courses à pied en Savoie.
 - **Origine** : en mémoire d'Hugo, frère de Julie, atteint d'un trouble bipolaire.
 - **Présidente et fondatrice** : Julie, sœur d'Hugo. Elle est directrice de la publication du site et signe le texte sur Hugo.
 - **Instagram** : [@heros.invisibles](https://www.instagram.com/heros.invisibles/).
+- **E-mail** : herosinvisibles@proton.me.
+- **Siège social** : 166 allée des Treilles, 73490 La Ravoire.
 - **Slogan** : « Courir pour une belle cause ».
 
 ## La course
@@ -49,7 +52,7 @@ Dernière mise à jour : 14 décembre 2026.
 | Inscriptions et chronométrage | Perf Event | Lien vers leur formulaire (intégration à confirmer) |
 | Dons | Monetico Online Asso (conseillé par la banque) | Lien vers leur page de don |
 
-En attendant les réponses des prestataires, les boutons renvoient vers des pages provisoires du site. Tous les liens externes sont centralisés dans `src/config/site.ts`. Questions en cours : [questions-prestataires.md](questions-prestataires.md).
+En attendant les réponses des prestataires, les boutons « S’inscrire » et « Faire un don » sont affichés en mode « Bientôt » (badge et bulle d’explication). Il suffira de renseigner les URL dans `src/config/site.ts` (`actions`) pour les activer. Questions en cours : [questions-prestataires.md](questions-prestataires.md).
 
 ## Identité visuelle
 
@@ -80,11 +83,9 @@ Les couleurs du maillot sont des approximations relevées sur photo : à remplac
 - [ ] Informations pratiques de la course : horaires, lieu exact de départ et d'arrivée, tarifs, âge minimum, retrait des dossards, parking, ravitaillements.
 - [ ] Tracés GPX du 5 km et du 10 km.
 - [ ] Textes : présentation de l'association, reformulation de la page « Comprendre la bipolarité » à faire valider.
-- [ ] Mentions légales : numéro RNA, adresse du siège.
+- [ ] Mentions légales : numéro RNA.
 - [ ] Calendrier : date de mise en ligne, date d'ouverture des inscriptions.
-- [ ] Adresse e-mail de contact (à créer avec le domaine).
 - [ ] Deuxième owner de l'organisation GitHub.
-- [ ] Accord des proches d'Hugo pour la publication.
 - [ ] Logo avec fond (seule la version transparente a été fournie).
 - [ ] Partenaires, page bénévoles, galerie photo, newsletter : à décider.
 - [ ] Réponses de Perf Event et de Monetico.

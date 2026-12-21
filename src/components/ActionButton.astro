@@ -1,0 +1,181 @@
+---
+/**
+ * Call-to-action button for actions handled by an external provider
+ * (race registration, donation).
+ * - When the provider URL is configured, renders a regular link.
+ * - Otherwise renders a "coming soon" button: visible and focusable so people
+ *   know where the action will live, with an explanation shown on hover,
+ *   keyboard focus or tap.
+ */
+import { site } from '../config/site';
+
+type Action = keyof typeof site.actions;
+type Variant = 'primary' | 'don' | 'light';
+
+interface Props {
+  action: Action;
+  label: string;
+  variant?: Variant;
+  size?: 'md' | 'sm';
+  class?: string;
+}
+
+const { action, label, variant = 'primary', size = 'md', class: className } = Astro.props;
+const sizeClass = size === 'sm' ? 'btn--sm' : undefined;
+const { href, comingSoon } = site.actions[action] as { href: string | null; comingSoon: string };
+const tipId = `soon-${action}-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+{
+  href ? (
+    <a class:list={['btn', `btn--${variant}`, sizeClass, className]} href={href}>
+      {label}
+    </a>
+  ) : (
+    <span class:list={['soon', className]}>
+      <button
+        type="button"
+        class:list={['btn', 'btn--soon', `btn--soon-${variant}`, sizeClass]}
+        aria-disabled="true"
+        aria-describedby={tipId}
+      >
+        {label}{' '}
+        <span class="soon__badge">Bientôt</span>
+      </button>
+      <span class="soon__tip" role="tooltip" id={tipId}>
+        {comingSoon}
+      </span>
+    </span>
+  )
+}
+
+<script>
+  // Keep the tooltip inside the viewport by shifting it horizontally if needed.
+  const placeTip = (wrapper: HTMLElement) => {
+    const tip = wrapper.querySelector<HTMLElement>('.soon__tip');
+    if (!tip) return;
+    tip.style.setProperty('--shift', '0px');
+    const rect = tip.getBoundingClientRect();
+    const margin = 8;
+    const viewport = document.documentElement.clientWidth;
+    let shift = 0;
+    if (rect.left < margin) shift = margin - rect.left;
+    else if (rect.right > viewport - margin) shift = viewport - margin - rect.right;
+    tip.style.setProperty('--shift', `${shift}px`);
+  };
+
+  // Tap support for touch screens (no hover): toggle the explanation.
+  document.querySelectorAll<HTMLElement>('.soon').forEach((wrapper) => {
+    wrapper.addEventListener('mouseenter', () => placeTip(wrapper));
+    wrapper.addEventListener('focusin', () => placeTip(wrapper));
+    const button = wrapper.querySelector('button');
+    button?.addEventListener('click', (event) => {
+      event.preventDefault();
+      document.querySelectorAll('.soon.is-open').forEach((other) => {
+        if (other !== wrapper) other.classList.remove('is-open');
+      });
+      wrapper.classList.toggle('is-open');
+      placeTip(wrapper);
+    });
+  });
+  document.addEventListener('click', (event) => {
+    if (!(event.target as Element).closest('.soon')) {
+      document.querySelectorAll('.soon.is-open').forEach((w) => w.classList.remove('is-open'));
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('.soon.is-open').forEach((w) => w.classList.remove('is-open'));
+    const active = document.activeElement as HTMLElement | null;
+    if (active?.closest('.soon')) active.blur();
+  });
+</script>
+
+<style>
+  .soon {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .btn--soon {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 600;
+    line-height: inherit;
+    cursor: help;
+    border-style: dashed;
+    border-width: 2px;
+  }
+
+  .btn--soon.btn--sm {
+    font-size: 0.85rem;
+    border-width: 1.5px;
+  }
+
+  .btn--soon-primary {
+    background: #e3f1e8;
+    color: var(--c-vert-text);
+    border-color: var(--c-vert-text);
+  }
+
+  .btn--soon-don {
+    background: #fbe7e9;
+    color: var(--c-rouge-dark);
+    border-color: var(--c-rouge);
+  }
+
+  .btn--soon-light {
+    background: transparent;
+    color: var(--c-creme);
+    border-color: var(--c-creme);
+  }
+
+  .soon__badge {
+    font-size: 0.7em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--c-jaune);
+    color: var(--c-encre);
+    border-radius: 999px;
+    padding: 0.15em 0.6em;
+  }
+
+  .soon__tip {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(calc(-50% + var(--shift, 0px)));
+    z-index: 60;
+    width: max-content;
+    max-width: min(280px, 80vw);
+    background: var(--c-encre);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    padding: 0.6rem 0.85rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+    /* display: none (not visibility) so the hidden tooltip never widens the page */
+    display: none;
+    pointer-events: none;
+  }
+
+  .soon__tip::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: calc(50% - var(--shift, 0px));
+    transform: translateX(-50%);
+    border: 7px solid transparent;
+    border-bottom-color: var(--c-encre);
+  }
+
+  .soon:hover .soon__tip,
+  .soon:focus-within .soon__tip,
+  .soon.is-open .soon__tip {
+    display: block;
+  }
+</style>

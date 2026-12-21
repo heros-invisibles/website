@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Todo from '../components/Todo.astro';
 import hugo from '../assets/hugo.jpg';
-import { site } from '../config/site';
+import ActionButton from '../components/ActionButton.astro';
 ---
 
 <BaseLayout
@@ -65,7 +65,7 @@ import { site } from '../config/site';
       </div>
       <div class="btn-row">
         <a class="btn btn--primary" href="/course">Découvrir la course</a>
-        <a class="btn btn--don" href={site.links.donation}>Soutenir l’association</a>
+        <ActionButton action="donation" label="Soutenir l’association" variant="don" />
       </div>
     </div>
   </section>

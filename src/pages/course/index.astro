@@ -2,30 +2,28 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Todo from '../../components/Todo.astro';
+import ActionButton from '../../components/ActionButton.astro';
 import { site } from '../../config/site';
 import { getCurrentEdition, formatDate } from '../../lib/edition';
 
 const edition = await getCurrentEdition();
-const { date, city, department, startLocation, distances, registrationOpen } = edition.data;
+const { date, city, department, startLocation, distances } = edition.data;
 const { Content } = await render(edition);
 ---
 
 <BaseLayout
-  title={`La course ${edition.data.year}`}
-  description={`Course Héros Invisibles le ${formatDate(date)} à ${city} : ${distances.map((d) => d.label).join(' et ')}.`}
+  title={`La Course des Héros ${edition.data.year}`}
+  description={`La Course des Héros, organisée par Héros Invisibles, le ${formatDate(date)} à ${city} : ${distances.map((d) => d.label).join(' et ')}.`}
 >
   <header class="page-header">
     <div class="container">
       <p class="eyebrow">Édition {edition.data.year}</p>
-      <h1>La course Héros Invisibles</h1>
+      <h1>La Course des Héros</h1>
       <p class="lead">
         <strong>{formatDate(date)}</strong> à {city}, {department}.
       </p>
       <div class="btn-row">
-        <a class="btn btn--primary" href={site.links.registration}>
-          {registrationOpen ? 'S’inscrire' : 'Inscriptions bientôt ouvertes'}
-        </a>
-        <a class="btn btn--outline" href="/course/reglement">Lire le règlement</a>
+        <ActionButton action="registration" label="S’inscrire" />
       </div>
     </div>
   </header>
@@ -83,6 +81,11 @@ const { Content } = await render(edition);
       <p>
         Les résultats seront publiés après la course sur la page <a href={site.links.results}>Résultats</a>.
       </p>
+      <p class="regulation">
+        <a class="btn btn--outline" href={site.links.regulation} target="_blank" rel="noopener">
+          Règlement de la course<span class="visually-hidden"> (PDF, s’ouvre dans un nouvel onglet)</span>
+        </a>
+      </p>
     </div>
   </section>
 </BaseLayout>
@@ -99,6 +102,10 @@ const { Content } = await render(edition);
   }
   .distance dd {
     margin: 0;
+  }
+  .regulation {
+    margin-top: 2rem;
+    text-align: center;
   }
   .map-placeholder {
     border: 2px dashed rgb(63 94 74 / 0.4);

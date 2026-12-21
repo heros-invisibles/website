@@ -42,5 +42,4 @@ La clause doit préciser :
 ## 6. Cas particuliers
 
 - [ ] **Bénévoles et spectateurs** : ils ne passent pas par l'inscription. Les informer par le panneau, et éviter de publier des gros plans sans leur accord.
-- [ ] **Hugo** : pour son nom, sa photo et son histoire en lien avec la bipolarité (donnée de santé), obtenir un **accord écrit explicite**, distinct du droit à l'image des participants.
 - [ ] **Témoignages** sur la bipolarité publiés sur le site : accord écrit de chaque personne, avec possibilité d'anonymat.

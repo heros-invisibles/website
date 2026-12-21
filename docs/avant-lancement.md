@@ -1,0 +1,89 @@
+# Avant de partager le site
+
+Checklist de ce qu'il reste à faire avant d'annoncer le site publiquement (Instagram, flyers, bouche-à-oreille).
+
+Dernière mise à jour : 21 décembre 2026.
+
+> **Règle simple** : aucun marqueur jaune **[À compléter : …]** ne doit rester visible sur le site en ligne. Pour chaque information manquante, soit on la complète, soit on masque la section concernée jusqu'à ce qu'on l'ait.
+
+## 🔴 Bloquant : à faire avant de partager
+
+### Mise en ligne
+
+- [ ] Déployer le site sur Netlify (compte, import du dépôt `heros-invisibles/website`, premier déploiement).
+- [ ] Ajouter le fichier `netlify.toml` au dépôt (build, version de Node, en-têtes de sécurité).
+- [ ] Activer la détection des formulaires dans Netlify et configurer la notification e-mail vers `herosinvisibles@proton.me`.
+- [ ] Envoyer un message de test via le formulaire de contact et vérifier sa réception (y compris dans les spams Proton).
+- [ ] Réserver le nom de domaine chez OVHcloud, le brancher sur Netlify et vérifier que le HTTPS fonctionne.
+- [ ] Mettre à jour l'URL du site dans `astro.config.mjs` avec le domaine définitif.
+
+### Mentions légales et confidentialité
+
+- [ ] Ajouter le **numéro RNA** de l'association (`src/config/site.ts`).
+- [ ] Vérifier et compléter l'**adresse postale de Netlify** (hébergeur) dans les mentions légales.
+- [ ] Page Confidentialité :
+  - [ ] indiquer que les messages du formulaire sont stockés chez Netlify (États-Unis) ;
+  - [ ] fixer une **durée de conservation** des messages ;
+  - [ ] nommer les prestataires (Perf Event, Monetico) avec un lien vers leurs politiques de confidentialité.
+- [ ] Faire relire les mentions légales et la confidentialité par une personne compétente.
+
+### Contenu sensible
+
+- [ ] Faire relire la page **« Comprendre la bipolarité »** (reformulation à valider, idéalement par un ou une professionnel·le de santé).
+- [ ] Relire la page **L'association** et rédiger la présentation de l'association et de l'équipe (actuellement en « À compléter »).
+
+### Page La course
+
+Compléter ou masquer chaque information manquante :
+
+- [ ] Heure de départ de chaque distance.
+- [ ] Tarifs.
+- [ ] Dénivelé.
+- [ ] Âge minimum.
+- [ ] Lieu exact de départ et d'arrivée à La Ravoire.
+- [ ] Retrait des dossards (lieu et horaires).
+- [ ] Accès et parking.
+- [ ] Ravitaillements.
+- [ ] Vestiaires et consignes.
+
+### Règlement de la course
+
+Le règlement est un PDF (`public/documents/reglement-course-2027.pdf`), généré depuis `regulation/reglement-2027.html` avec `npm run regulation:pdf`. C'est une version provisoire : les passages à compléter sont surlignés en jaune. Soit on le complète, soit on retire temporairement le bouton « Règlement de la course » (encart Infos pratiques de la page La course).
+
+- [ ] Numéro RNA.
+- [ ] Horaires de départ, lieu de départ et d'arrivée, routes ouvertes ou fermées, ravitaillements.
+- [ ] Valider les âges minimum et les règles licence / PPS / certificat médical avec la FFA pour la saison 2027.
+- [ ] Tarifs, date de clôture, nombre maximum de participants, inscription sur place ou non.
+- [ ] Politique d'annulation et de remboursement (par le participant et par l'organisation).
+- [ ] Retrait des dossards : lieu, jours et horaires.
+- [ ] Récompenses.
+- [ ] Secours, temps maximum, poussettes et joëlettes.
+- [ ] Assureur responsabilité civile.
+- [ ] Droit à l'image : durée et délai de traitement des demandes de retrait (voir [droit-a-l-image.md](droit-a-l-image.md)).
+- [ ] Faire relire le règlement complet (FFA, comité départemental ou juriste).
+
+### Vérifications finales
+
+- [ ] Relire toutes les pages sur **mobile** et sur **ordinateur** (fautes, liens, images).
+- [ ] Tester tous les liens : Instagram, e-mail, numéros de téléphone (3114, 15, 112), brochure Santé Psy Jeunes.
+- [ ] Vérifier l'aperçu du site quand on partage le lien (WhatsApp, Instagram, Facebook). Prévoir une **image de partage** dédiée (logo ou visuel de la course).
+- [ ] Faire tester le site par 2 ou 3 personnes extérieures au projet.
+
+## 🟠 Important, mais peut suivre le lancement
+
+Ces éléments ont déjà un affichage d'attente propre sur le site (boutons « Bientôt », emplacement de carte).
+
+- [ ] **Lien d'inscription Perf Event** : à renseigner dans `src/config/site.ts` (`actions.registration.href`).
+- [ ] **Lien de don Monetico** : à renseigner dans `src/config/site.ts` (`actions.donation.href`), et configurer la redirection vers `/dons/merci`.
+- [ ] Mention de **déduction fiscale** sur les dons : seulement si l'éligibilité de l'association est confirmée.
+- [ ] **Tracés GPX** du 5 km et du 10 km, pour afficher la carte des parcours.
+- [ ] Mettre en place **Decap CMS** pour que les 3 éditeurs puissent publier des articles (OAuth GitHub, comptes, 2FA).
+- [ ] Ajouter un **deuxième owner** à l'organisation GitHub et à l'équipe Netlify.
+
+## 🟢 Plus tard
+
+- [ ] Logo avec fond (seule la version transparente a été fournie).
+- [ ] Remettre l'onglet **Actualités** dans le menu quand il y aura plusieurs articles.
+- [ ] Partenaires, page bénévoles, galerie photo après la course, newsletter : à décider.
+- [ ] Lien vers la page de **résultats** Perf Event après la course (`src/config/site.ts`, `links.results`).
+- [ ] Statistiques de visite sans cookies (Plausible ou Umami).

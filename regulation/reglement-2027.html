@@ -1,0 +1,374 @@
+<!doctype html>
+<!--
+  Source of the race regulation PDF (public/documents/reglement-course-2027.pdf).
+  Edit this file, then run `npm run regulation:pdf` to regenerate the PDF.
+  Placeholders use <span class="todo">…</span> and show up highlighted in the PDF.
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Règlement de la Course des Héros 2027</title>
+    <link rel="stylesheet" href="../node_modules/@fontsource-variable/fraunces/index.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource-variable/inter/index.css" />
+    <style>
+      @page {
+        size: A4;
+        margin: 20mm 18mm 22mm;
+        @bottom-left {
+          content: 'Héros Invisibles · Règlement de la Course des Héros 2027';
+          font: 8pt 'Inter Variable', sans-serif;
+          color: #4a4a45;
+        }
+        @bottom-right {
+          content: counter(page) ' / ' counter(pages);
+          font: 8pt 'Inter Variable', sans-serif;
+          color: #4a4a45;
+        }
+      }
+
+      :root {
+        --sapin: #3f5e4a;
+        --vert-text: #12673f;
+        --jaune: #f1f0be;
+        --encre: #1a1a1a;
+        --encre-soft: #4a4a45;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Inter Variable', system-ui, sans-serif;
+        font-size: 10pt;
+        line-height: 1.5;
+        color: var(--encre);
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        gap: 6mm;
+        padding-bottom: 5mm;
+        margin-bottom: 6mm;
+        border-bottom: 2px solid var(--sapin);
+      }
+
+      header img {
+        width: 26mm;
+        height: 26mm;
+      }
+
+      h1,
+      h2 {
+        font-family: 'Fraunces Variable', Georgia, serif;
+        color: var(--sapin);
+        line-height: 1.2;
+      }
+
+      h1 {
+        margin: 0 0 1.5mm;
+        font-size: 20pt;
+      }
+
+      .subtitle {
+        margin: 0;
+        font-size: 11pt;
+        color: var(--encre-soft);
+      }
+
+      .status {
+        margin: 0 0 6mm;
+        padding: 3mm 4mm;
+        background: var(--jaune);
+        border-left: 3px solid var(--sapin);
+        font-size: 9pt;
+      }
+
+      h2 {
+        margin: 6mm 0 2mm;
+        font-size: 12.5pt;
+        break-after: avoid;
+      }
+
+      p,
+      ul {
+        margin: 0 0 2.5mm;
+      }
+
+      ul {
+        padding-left: 5mm;
+      }
+
+      li {
+        margin-bottom: 1mm;
+      }
+
+      section {
+        break-inside: avoid-page;
+      }
+
+      a {
+        color: var(--vert-text);
+      }
+
+      .todo {
+        background: #fff3a6;
+        padding: 0 1mm;
+        border-radius: 1mm;
+        font-weight: 600;
+        color: #6b5600;
+      }
+
+      footer {
+        margin-top: 8mm;
+        padding-top: 4mm;
+        border-top: 1px solid #d8d6c8;
+        font-size: 9pt;
+        color: var(--encre-soft);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="logo.png" alt="" />
+      <div>
+        <h1>Règlement de la Course des Héros 2027</h1>
+        <p class="subtitle">Dimanche 16 mai 2027 · La Ravoire (Savoie) · 5 km et 10 km</p>
+      </div>
+    </header>
+
+    <p class="status">
+      <strong>Version provisoire du 21 décembre 2026.</strong> Le règlement définitif sera publié avant l’ouverture
+      des inscriptions. Les passages surlignés sont encore à compléter.
+    </p>
+
+    <section>
+      <h2>Article 1 : Organisation</h2>
+      <p>
+        La <strong>Course des Héros</strong> est organisée par l’association <strong>Héros Invisibles</strong>, association
+        loi 1901 déclarée sous le numéro RNA <span class="todo">À compléter</span>, dont le siège social est situé
+        166 allée des Treilles, 73490 La Ravoire.
+      </p>
+      <p>Contact : <a href="mailto:herosinvisibles@proton.me">herosinvisibles@proton.me</a>.</p>
+      <p>
+        L’association organise cette course pour sensibiliser le public au trouble bipolaire et à la santé mentale,
+        en mémoire d’Hugo.
+      </p>
+    </section>
+
+    <section>
+      <h2>Article 2 : Date, épreuves et parcours</h2>
+      <p>La course a lieu le <strong>dimanche 16 mai 2027</strong> à La Ravoire (Savoie). Deux épreuves sont proposées :</p>
+      <ul>
+        <li><strong>5 km</strong> : départ à <span class="todo">heure à compléter</span> ;</li>
+        <li><strong>10 km</strong> : départ à <span class="todo">heure à compléter</span>.</li>
+      </ul>
+      <p>
+        Le départ et l’arrivée ont lieu <span class="todo">lieu à compléter</span>. Les tracés sont consultables sur le
+        site internet de l’association.
+      </p>
+      <p>
+        Le parcours emprunte des voies <span class="todo">fermées / ouvertes à la circulation : à préciser</span>.
+        Sur les portions ouvertes à la circulation, les participants doivent respecter le Code de la route et suivre
+        les consignes des signaleurs.
+      </p>
+      <p>Ravitaillements : <span class="todo">à compléter (sur le parcours du 10 km, à l’arrivée)</span>.</p>
+    </section>
+
+    <section>
+      <h2>Article 3 : Conditions d’âge</h2>
+      <p>
+        Conformément à la réglementation de la Fédération française d’athlétisme (FFA) sur les distances maximales
+        par catégorie, la course est ouverte aux personnes :
+      </p>
+      <ul>
+        <li>nées en 2013 ou avant pour le <strong>5 km</strong> (à partir de la catégorie Minimes) ;</li>
+        <li>nées en 2011 ou avant pour le <strong>10 km</strong> (à partir de la catégorie Cadets).</li>
+      </ul>
+      <p><span class="todo">À valider avec la FFA pour la saison 2027.</span></p>
+      <p>
+        Les participants mineurs doivent fournir une autorisation parentale, donnée par une personne exerçant
+        l’autorité parentale lors de l’inscription.
+      </p>
+    </section>
+
+    <section>
+      <h2>Article 4 : Licence, PPS et certificat médical</h2>
+      <p>La participation est soumise à la présentation de l’une des pièces suivantes.</p>
+      <p><strong>Personnes majeures :</strong></p>
+      <ul>
+        <li>
+          une licence FFA Athlé Compétition, Athlé Entreprise ou Athlé Running en cours de validité à la date de la
+          course ;
+        </li>
+        <li>
+          ou une attestation de Parcours Prévention Santé (PPS), obtenue sur
+          <a href="https://pps.athle.fr">pps.athle.fr</a> moins de trois mois avant la course.
+        </li>
+      </ul>
+      <p><strong>Personnes mineures :</strong></p>
+      <ul>
+        <li>une licence FFA Athlé Compétition, Athlé Entreprise ou Athlé Running en cours de validité ;</li>
+        <li>
+          ou le questionnaire de santé, renseigné conjointement par le mineur et une personne exerçant l’autorité
+          parentale. Si l’une des réponses est positive, un certificat médical d’absence de contre-indication à la
+          pratique du sport en compétition, datant de moins de six mois, est obligatoire.
+        </li>
+      </ul>
+      <p>
+        La pièce justificative est déposée lors de l’inscription en ligne. L’organisation peut demander à la voir
+        lors du retrait des dossards.
+      </p>
+      <p><span class="todo">À vérifier avec la FFA : règles en vigueur pour la saison 2027.</span></p>
+    </section>
+
+    <section>
+      <h2>Article 5 : Inscriptions et tarifs</h2>
+      <p>
+        Les inscriptions se font uniquement en ligne, sur la plateforme de notre partenaire de chronométrage
+        <strong>Perf Event</strong>, accessible depuis le site internet de l’association.
+      </p>
+      <ul>
+        <li>Tarif du 5 km : <span class="todo">à compléter</span> ;</li>
+        <li>Tarif du 10 km : <span class="todo">à compléter</span> ;</li>
+        <li>Clôture des inscriptions : <span class="todo">date à compléter</span> ;</li>
+        <li>Nombre maximum de participants : <span class="todo">à compléter</span> ;</li>
+        <li>Inscription sur place le jour de la course : <span class="todo">oui / non, à décider</span>.</li>
+      </ul>
+      <p>
+        L’inscription est personnelle. Le dossard ne peut pas être cédé à une autre personne : toute personne
+        courant avec le dossard d’une autre sera disqualifiée, et l’organisation décline toute responsabilité en cas
+        d’accident.
+      </p>
+    </section>
+
+    <section>
+      <h2>Article 6 : Annulation et remboursement</h2>
+      <p>
+        <strong>Annulation par le participant :</strong>
+        <span class="todo">politique à compléter (par exemple : remboursement sur certificat médical, frais de
+          dossier déduits, ou aucun remboursement)</span>.
+      </p>
+      <p>
+        <strong>Annulation par l’organisation :</strong> en cas de force majeure, de décision des autorités ou de
+        conditions mettant en danger la sécurité des participants, l’organisation peut modifier, interrompre ou
+        annuler la course. <span class="todo">Conditions de remboursement ou de report à compléter</span>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Article 7 : Retrait des dossards</h2>
+      <p>Les dossards sont à retirer <span class="todo">lieu, jours et horaires à compléter</span>.</p>
+      <p>
+        Une pièce d’identité est demandée. Le dossard doit être porté sur la poitrine, entièrement visible, pendant
+        toute la course.
+      </p>
+    </section>
+
+    <section>
+      <h2>Article 8 : Chronométrage, résultats et récompenses</h2>
+      <p>
+        Le chronométrage est assuré par <strong>Perf Event</strong> au moyen d’une puce. Un participant sans dossard
+        ou sans puce ne sera pas classé.
+      </p>
+      <p>
+        Les résultats sont publiés sur le site de Perf Event et sur le site internet de l’association.
+      </p>
+      <p>Récompenses : <span class="todo">à compléter</span>.</p>
+    </section>
+
+    <section>
+      <h2>Article 9 : Sécurité et assistance</h2>
+      <p>
+        Un dispositif de secours est présent sur le parcours et à l’arrivée
+        <span class="todo">organisme à compléter</span>. Les secouristes peuvent mettre hors course un participant
+        pour raison médicale.
+      </p>
+      <p>Temps maximum pour terminer la course : <span class="todo">à compléter</span>.</p>
+      <p>
+        Les vélos, engins à roulettes et animaux sont interdits sur le parcours, sauf ceux de l’organisation.
+        Poussettes et joëlettes : <span class="todo">à décider</span>.
+      </p>
+      <p>
+        Un participant qui abandonne doit prévenir un membre de l’organisation ou un signaleur et lui remettre son
+        dossard.
+      </p>
+    </section>
+
+    <section>
+      <h2>Article 10 : Assurances</h2>
+      <p>
+        <strong>Responsabilité civile :</strong> l’organisation a souscrit une assurance responsabilité civile
+        couvrant la course <span class="todo">assureur à compléter</span>.
+      </p>
+      <p>
+        <strong>Individuelle accident :</strong> les licenciés bénéficient des garanties de leur licence. Il est
+        recommandé aux autres participants de souscrire une assurance individuelle accident.
+      </p>
+      <p>
+        <strong>Biens personnels :</strong> l’organisation décline toute responsabilité en cas de perte, de vol ou de
+        dégradation des objets personnels des participants.
+      </p>
+    </section>
+
+    <section>
+      <h2>Article 11 : Droit à l’image</h2>
+      <p>
+        Des photos et vidéos sont prises pendant la course. En s’inscrivant, chaque participant peut autoriser
+        l’association Héros Invisibles à utiliser gratuitement les images sur lesquelles il apparaît, pour :
+      </p>
+      <ul>
+        <li>son site internet et ses réseaux sociaux ;</li>
+        <li>ses supports de communication (affiches, flyers) et les articles de presse sur la course.</li>
+      </ul>
+      <p>
+        Cette autorisation est donnée pour une durée de <span class="todo">durée à compléter (par exemple 3 ans)</span>
+        à compter de la course, sans usage commercial. Pour les mineurs, elle est donnée par une personne exerçant
+        l’autorité parentale.
+      </p>
+      <p>
+        Un participant peut refuser cette autorisation lors de son inscription : cela ne remet pas en cause sa
+        participation. À tout moment, il peut demander le retrait d’une image le concernant en écrivant à
+        <a href="mailto:herosinvisibles@proton.me">herosinvisibles@proton.me</a>.
+        <span class="todo">Délai de traitement à compléter</span>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Article 12 : Données personnelles</h2>
+      <p>
+        Les données saisies lors de l’inscription sont collectées par Perf Event pour le compte de l’association,
+        uniquement pour l’organisation de la course, le chronométrage et la publication des résultats.
+      </p>
+      <p>
+        Les résultats (nom, prénom, catégorie, temps) sont publiés en ligne. Chaque participant dispose d’un droit
+        d’accès, de rectification, d’opposition et d’effacement de ses données, à exercer auprès de l’association à
+        l’adresse <a href="mailto:herosinvisibles@proton.me">herosinvisibles@proton.me</a>. Plus d’informations dans
+        la page Confidentialité du site internet.
+      </p>
+    </section>
+
+    <section>
+      <h2>Article 13 : Respect de l’environnement</h2>
+      <p>
+        Chaque participant s’engage à ne jeter aucun déchet sur le parcours et à utiliser les poubelles prévues aux
+        ravitaillements et à l’arrivée.
+      </p>
+    </section>
+
+    <section>
+      <h2>Article 14 : Acceptation du règlement</h2>
+      <p>
+        L’inscription vaut acceptation du présent règlement. L’organisation se réserve le droit de le modifier :
+        la version à jour est toujours disponible sur le site internet de l’association.
+      </p>
+    </section>
+
+    <footer>
+      Héros Invisibles · 166 allée des Treilles, 73490 La Ravoire · herosinvisibles@proton.me ·
+      Instagram @heros.invisibles
+    </footer>
+  </body>
+</html>

@@ -14,7 +14,6 @@ const editions = defineCollection({
     city: z.string(),
     department: z.string(),
     startLocation: z.string().optional(),
-    registrationOpen: z.boolean().default(false),
     distances: z
       .array(
         z.object({
