@@ -11,7 +11,7 @@ Dernière mise à jour : 21 décembre 2026.
 ### Mise en ligne
 
 - [ ] Déployer le site sur Netlify (compte, import du dépôt `heros-invisibles/website`, premier déploiement).
-- [ ] Ajouter le fichier `netlify.toml` au dépôt (build, version de Node, en-têtes de sécurité).
+- [x] Ajouter le fichier `netlify.toml` au dépôt (build, version de Node, en-têtes de sécurité).
 - [ ] Activer la détection des formulaires dans Netlify et configurer la notification e-mail vers `herosinvisibles@proton.me`.
 - [ ] Envoyer un message de test via le formulaire de contact et vérifier sa réception (y compris dans les spams Proton).
 - [ ] Réserver le nom de domaine chez OVHcloud, le brancher sur Netlify et vérifier que le HTTPS fonctionne.

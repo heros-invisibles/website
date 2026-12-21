@@ -20,6 +20,7 @@ npm run preview  # serves dist/
 | Need | File |
 |---|---|
 | External links (registration and donation in `actions`, results, regulation PDF), contact email, Instagram, legal notice | `src/config/site.ts` |
+| Netlify build settings, security and cache headers | `netlify.toml` |
 | Race regulation (PDF) | Edit `regulation/reglement-2027.html`, then run `npm run regulation:pdf` (needs Google Chrome; set `CHROME_PATH` otherwise) |
 | Race details (date, location, distances, start times, prices) | `src/content/editions/2027.md` |
 | News articles | `src/content/news/*.md` |
