@@ -10,7 +10,7 @@ export const site = {
     "Héros Invisibles est une association savoyarde qui brise le silence autour de la bipolarité et de la santé mentale, en organisant des courses à pied.",
 
   contact: {
-    email: 'herosinvisibles@proton.me',
+    email: 'contact@herosinvisibles.fr',
   },
 
   social: {

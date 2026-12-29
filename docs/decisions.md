@@ -10,7 +10,7 @@ Dernière mise à jour : 14 décembre 2026.
 - **Origine** : en mémoire d'Hugo, frère de Julie, atteint d'un trouble bipolaire.
 - **Présidente et fondatrice** : Julie, sœur d'Hugo. Elle est directrice de la publication du site et signe le texte sur Hugo.
 - **Instagram** : [@heros.invisibles](https://www.instagram.com/heros.invisibles/).
-- **E-mail** : herosinvisibles@proton.me.
+- **E-mail** : contact@herosinvisibles.fr.
 - **Numéro RNA** : W732012470.
 - **Siège social** : 166 allée des Treilles, 73490 La Ravoire.
 - **Slogan** : « Courir pour une belle cause ».

@@ -12,8 +12,8 @@ Dernière mise à jour : 21 décembre 2026.
 
 - [ ] Déployer le site sur Netlify (compte, import du dépôt `heros-invisibles/website`, premier déploiement).
 - [x] Ajouter le fichier `netlify.toml` au dépôt (build, version de Node, en-têtes de sécurité).
-- [ ] Activer la détection des formulaires dans Netlify et configurer la notification e-mail vers `herosinvisibles@proton.me`.
-- [ ] Envoyer un message de test via chaque formulaire (contact, bénévole, partenaire) et vérifier sa réception (y compris dans les spams Proton).
+- [ ] Activer la détection des formulaires dans Netlify et configurer la notification e-mail vers `contact@herosinvisibles.fr`.
+- [ ] Envoyer un message de test via chaque formulaire (contact, bénévole, partenaire) et vérifier sa réception (y compris dans les spams).
 - [ ] Réserver le nom de domaine chez OVHcloud, le brancher sur Netlify et vérifier que le HTTPS fonctionne.
 - [ ] Mettre à jour l'URL du site dans `astro.config.mjs` avec le domaine définitif.
 
@@ -23,14 +23,14 @@ Dernière mise à jour : 21 décembre 2026.
 - [x] Vérifier et compléter l'**adresse postale de Netlify** (hébergeur) dans les mentions légales.
 - [ ] Page Confidentialité :
   - [x] indiquer que les messages du formulaire sont stockés chez Netlify (États-Unis) ;
-  - [ ] fixer une **durée de conservation** des messages ;
+  - [x] fixer une **durée de conservation** des messages : un an au maximum (penser à supprimer les anciens messages dans Netlify et dans la boîte mail) ;
   - [x] nommer les prestataires (Perf Event, Monetico) avec un lien vers leurs politiques de confidentialité.
 - [ ] Faire relire les mentions légales et la confidentialité par une personne compétente.
 
 ### Contenu sensible
 
 - [ ] Faire relire la page **« Comprendre la bipolarité »** (reformulation à valider, idéalement par un ou une professionnel·le de santé).
-- [ ] Relire la page **L'association** et rédiger la présentation de l'association et de l'équipe (actuellement en « À compléter »).
+- [x] Présentation de l'association : texte « Notre histoire » en ligne sur la page **L'association** (présentation de l'équipe à ajouter plus tard, si souhaité).
 
 ### Page La course
 

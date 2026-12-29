@@ -9,7 +9,7 @@ Read `docs/decisions.md` (decisions and open points) and `docs/avant-lancement.m
 - **Do not start implementing until the user says so.** When she describes a need, discuss and propose first. Only change files after a clear go-ahead.
 - **Do only what was asked.** Don't add pages, features, dependencies or content on your own initiative. Suggest them instead.
 - **Never invent facts** about the association, the race, Hugo or Julie: no dates, prices, times, places, partners, figures, quotes or history. If information is missing, use a visible placeholder (see "Placeholders" below) and say so.
-- **Text written by Julie** (the text about Hugo on `/association`) stays verbatim. Don't rephrase it.
+- **Text written by Julie** (« Notre histoire » on `/association`) stays verbatim. Don't rephrase it.
 - **Sensitive content** (bipolar disorder, suicide): follow the Papageno approach. Keep the tone factual and hopeful, never describe methods, and keep the help resources visible: **3114** (suicide prevention line) and **15 / 112** (emergencies). Don't remove the help box in the footer.
 - Don't use gendered wording when it isn't needed (for example, "personne" rather than "coureuse").
 - Questions that are not about the website (race logistics, accounting, etc.) are out of scope.
@@ -26,7 +26,7 @@ Read `docs/decisions.md` (decisions and open points) and `docs/avant-lancement.m
 - The association: **Héros Invisibles** (never "Les Héros Invisibles").
 - The race: **la Course des Héros**. Dimanche 16 mai 2027, La Ravoire (73), two distances: 5 km and 10 km. One race a year.
 - Slogan: « Courir pour une belle cause ».
-- Contact: `herosinvisibles@proton.me` · Instagram `@heros.invisibles`.
+- Contact: `contact@herosinvisibles.fr` · Instagram `@heros.invisibles`.
 - Registered office: 166 allée des Treilles, 73490 La Ravoire.
 
 ## Stack
