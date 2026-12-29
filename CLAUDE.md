@@ -57,7 +57,7 @@ npm run regulation:pdf  # regenerate the regulation PDF (needs Google Chrome)
 | Race data (date, distances…) | `src/content/editions/2027.md` |
 | News articles | `src/content/news/` |
 | Colours, buttons, layout utilities | `src/styles/global.css` (CSS variables `--c-*`) |
-| Race regulation | Source `regulation/reglement-2027.html` → PDF `public/documents/reglement-course-2027.pdf` |
+| Race regulation | Source `regulation/reglement-2027.html` → PDF `regulation/reglement-course-2027.pdf`. **Not published** while it is a draft: see `links.regulation` in `site.ts` |
 | Missing information marker | `src/components/Todo.astro` |
 | Netlify build settings and HTTP headers | `netlify.toml` |
 

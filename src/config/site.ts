@@ -45,8 +45,10 @@ export const site = {
   links: {
     // TODO: replace with the Perf Event results page URL after the race
     results: '/resultats',
-    // Generated from regulation/reglement-2027.html with `npm run regulation:pdf`
-    regulation: '/documents/reglement-course-2027.pdf',
+    // Not published while the regulation is a draft (null hides the button).
+    // To publish: copy regulation/reglement-course-2027.pdf to public/documents/
+    // and set this to '/documents/reglement-course-2027.pdf'.
+    regulation: null as string | null,
   },
 
   legal: {

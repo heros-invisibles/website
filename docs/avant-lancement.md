@@ -48,7 +48,7 @@ Seules les distances (5 km et 10 km) sont affichées. « Les parcours » et « I
 
 ### Règlement de la course
 
-Le règlement est un PDF (`public/documents/reglement-course-2027.pdf`), généré depuis `regulation/reglement-2027.html` avec `npm run regulation:pdf`. C'est une version provisoire : les passages à compléter sont surlignés en jaune. Soit on le complète, soit on retire temporairement le bouton « Règlement de la course » (encart Infos pratiques de la page La course).
+Le règlement est un PDF (`regulation/reglement-course-2027.pdf`), généré depuis `regulation/reglement-2027.html` avec `npm run regulation:pdf`. C'est une version provisoire : les passages à compléter sont surlignés en jaune. Il est **exclu du site** tant qu'il n'est pas terminé. Pour le publier : copier le PDF dans `public/documents/` et renseigner `links.regulation` dans `src/config/site.ts` (le bouton « Règlement de la course » réapparaît alors dans Infos pratiques).
 
 - [x] Numéro RNA.
 - [ ] Horaires de départ, lieu de départ et d'arrivée, routes ouvertes ou fermées, ravitaillements.

@@ -1,4 +1,5 @@
-// Renders regulation/reglement-2027.html to public/documents/reglement-course-2027.pdf
+// Renders regulation/reglement-2027.html to regulation/reglement-course-2027.pdf, outside of the
+// published site. To publish it, see `links.regulation` in src/config/site.ts.
 // with headless Chrome. Set CHROME_PATH if Chrome is not in its default macOS location.
 import { execFileSync } from 'node:child_process';
 import { existsSync, statSync } from 'node:fs';
@@ -7,7 +8,7 @@ import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.join(root, 'regulation', 'reglement-2027.html');
-const output = path.join(root, 'public', 'documents', 'reglement-course-2027.pdf');
+const output = path.join(root, 'regulation', 'reglement-course-2027.pdf');
 
 const chrome =
   process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';

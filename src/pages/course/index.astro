@@ -93,11 +93,13 @@ const { Content } = await render(edition);
             <p>
               Les résultats seront publiés après la course sur la page <a href={site.links.results}>Résultats</a>.
             </p>
-            <p class="regulation">
-              <a class="btn btn--outline" href={site.links.regulation} target="_blank" rel="noopener">
-                Règlement de la course<span class="visually-hidden"> (PDF, s’ouvre dans un nouvel onglet)</span>
-              </a>
-            </p>
+            {site.links.regulation && (
+              <p class="regulation">
+                <a class="btn btn--outline" href={site.links.regulation} target="_blank" rel="noopener">
+                  Règlement de la course<span class="visually-hidden"> (PDF, s’ouvre dans un nouvel onglet)</span>
+                </a>
+              </p>
+            )}
           </div>
         </section>
       </Fragment>
