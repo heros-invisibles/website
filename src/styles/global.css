@@ -215,6 +215,51 @@ a:hover {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
 
+/* Forms (contact, volunteers, partners) */
+.form {
+  display: grid;
+  gap: 0.4rem;
+}
+.form label {
+  font-weight: 600;
+  margin-top: 0.8rem;
+}
+.form input,
+.form select,
+.form textarea {
+  font: inherit;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid rgb(63 94 74 / 0.45);
+  border-radius: 10px;
+  background: #fff;
+}
+.form button {
+  justify-self: start;
+  margin-top: 1rem;
+  cursor: pointer;
+}
+.form__privacy {
+  font-size: 0.9rem;
+  color: var(--c-encre-soft);
+  margin-top: 1rem;
+}
+.form .form__check {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-weight: 500;
+}
+.form .form__check input {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.25rem;
+}
+.form__optional {
+  font-weight: 400;
+  color: var(--c-encre-soft);
+}
+
 .prose h2 {
   margin-top: 2em;
 }

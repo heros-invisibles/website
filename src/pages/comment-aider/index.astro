@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ActionButton from '../../components/ActionButton.astro';
+import InvolvementForm from '../../components/InvolvementForm.astro';
+import { getCurrentEdition, formatDate } from '../../lib/edition';
+
+const { date, city } = (await getCurrentEdition()).data;
+---
+
+<BaseLayout
+  title="Comment aider ?"
+  description="Soutenir l’association Héros Invisibles : faire un don, devenir bénévole pour la Course des Héros ou devenir partenaire."
+>
+  <header class="page-header">
+    <div class="container">
+      <h1>Comment aider ?</h1>
+      <p class="lead">Don, bénévolat ou partenariat : choisissez la façon de nous soutenir qui vous convient.</p>
+    </div>
+  </header>
+
+  <section class="section" aria-label="Les façons d’aider">
+    <div class="container ways">
+      <article class="card way way--main">
+        <h2>Faire un don</h2>
+        <p>Vos dons aident l’association à organiser ses actions de sensibilisation.</p>
+        <ActionButton action="donation" label="Faire un don" variant="don" />
+      </article>
+      <article class="card way">
+        <h2>Devenir bénévole</h2>
+        <p>Donnez un coup de main le jour de la Course des Héros, le {formatDate(date)} à {city}.</p>
+        <a class="btn btn--outline" href="#benevole">Devenir bénévole</a>
+      </article>
+      <article class="card way">
+        <h2>Devenir partenaire</h2>
+        <p>Votre entreprise ou votre organisme souhaite soutenir l’association ? Parlons-en.</p>
+        <a class="btn btn--outline" href="#partenaire">Devenir partenaire</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="benevole" class="section section--jaune anchor" aria-labelledby="benevole-title">
+    <div class="narrow">
+      <h2 id="benevole-title">Devenir bénévole</h2>
+      <p>
+        Nous cherchons des bénévoles pour la Course des Héros, le {formatDate(date)} à {city}. Pour participer, il
+        faut <strong>être majeur·e</strong> et <strong>avoir le permis de conduire</strong>.
+      </p>
+      <InvolvementForm
+        name="benevole"
+        messageLabel="Pourquoi souhaitez-vous devenir bénévole ?"
+        submitLabel="Envoyer ma candidature"
+      >
+        <label class="form__check" slot="after-message">
+          <input type="checkbox" name="adult-with-licence" value="oui" required />
+          <span>Je confirme avoir 18 ans ou plus et être titulaire du permis de conduire.</span>
+        </label>
+      </InvolvementForm>
+    </div>
+  </section>
+
+  <section id="partenaire" class="section anchor" aria-labelledby="partenaire-title">
+    <div class="narrow">
+      <h2 id="partenaire-title">Devenir partenaire</h2>
+      <p>Présentez-vous en quelques mots : nous reviendrons vers vous pour en discuter.</p>
+      <InvolvementForm
+        name="partenaire"
+        messageLabel="Pourquoi souhaitez-vous devenir partenaire ?"
+        submitLabel="Envoyer ma demande"
+      >
+        <label for="partenaire-organisation">
+          Entreprise ou organisme{' '}<span class="form__optional">(facultatif)</span>
+        </label>
+        <input id="partenaire-organisation" name="organisation" type="text" autocomplete="organization" />
+      </InvolvementForm>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ways {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  }
+  .way {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .way--main {
+    grid-column: 1 / -1;
+  }
+  .way h2 {
+    font-size: 1.5rem;
+  }
+  .way p {
+    flex: 1;
+  }
+  /* Keep section titles clear of the sticky header */
+  .anchor {
+    scroll-margin-top: 100px;
+  }
+</style>

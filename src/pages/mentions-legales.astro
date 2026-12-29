@@ -14,7 +14,7 @@ import { site } from '../config/site';
       <h2>Éditeur du site</h2>
       <p>
         Association {site.name}, association loi 1901.<br />
-        Numéro RNA : <span class="todo">{site.legal.rna}</span><br />
+        Numéro RNA : {site.legal.rna}<br />
         Siège social : {site.legal.address}<br />
         Contact : <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
       </p>
@@ -26,7 +26,7 @@ import { site } from '../config/site';
       <p>Chloé Joulin, bénévole de l’association.</p>
 
       <h2>Hébergement</h2>
-      <p class="todo">{site.legal.host}</p>
+      <p>{site.legal.host}</p>
 
       <h2>Propriété intellectuelle</h2>
       <p>

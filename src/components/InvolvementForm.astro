@@ -1,0 +1,48 @@
+---
+/**
+ * Application form shared by volunteers and partners.
+ * Netlify Forms: each `name` is a separate form in the Netlify dashboard.
+ * Extra fields go in the default slot, just before the message.
+ */
+interface Props {
+  name: 'benevole' | 'partenaire';
+  messageLabel: string;
+  submitLabel: string;
+}
+
+const { name, messageLabel, submitLabel } = Astro.props;
+const id = (field: string) => `${name}-${field}`;
+---
+
+<form class="form" name={name} method="POST" action="/comment-aider/merci" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value={name} />
+  <p class="visually-hidden">
+    <label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <label for={id('first-name')}>Prénom</label>
+  <input id={id('first-name')} name="first-name" type="text" autocomplete="given-name" required />
+
+  <label for={id('last-name')}>Nom</label>
+  <input id={id('last-name')} name="last-name" type="text" autocomplete="family-name" required />
+
+  <label for={id('email')}>E-mail</label>
+  <input id={id('email')} name="email" type="email" autocomplete="email" required />
+
+  <label for={id('phone')}>Téléphone{' '}<span class="form__optional">(facultatif)</span></label>
+  <input id={id('phone')} name="phone" type="tel" autocomplete="tel" />
+
+  <slot />
+
+  <label for={id('message')}>{messageLabel}</label>
+  <textarea id={id('message')} name="message" rows="5" required></textarea>
+
+  <slot name="after-message" />
+
+  <p class="form__privacy">
+    Vos données sont utilisées uniquement pour traiter votre demande. Voir notre{' '}
+    <a href="/confidentialite">politique de confidentialité</a>.
+  </p>
+
+  <button class="btn btn--primary" type="submit">{submitLabel}</button>
+</form>

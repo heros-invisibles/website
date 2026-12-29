@@ -36,7 +36,7 @@ Read `docs/decisions.md` (decisions and open points) and `docs/avant-lancement.m
 - Images go through `astro:assets` (`<Image>`), with sources in `src/assets/`.
 - Fonts via Fontsource: Fraunces (titles), Inter (body), Caveat (handwritten accents).
 - Planned, **not set up yet, don't set them up without being asked**: Netlify hosting (contact form = Netlify Forms), Decap CMS for 3 non-technical editors with review before publishing, domain on OVHcloud.
-- External providers: **Perf Event** (registration and timing), **Monetico Online Asso** (donations). No URLs yet.
+- External providers: **Perf Event** (registration and timing), **Monetico Online Asso** (donations, URL set). No Perf Event URL yet.
 
 ## Commands
 
@@ -52,6 +52,8 @@ npm run regulation:pdf  # regenerate the regulation PDF (needs Google Chrome)
 |---|---|
 | Site name, contact, nav, legal info, external links | `src/config/site.ts` (single source of truth) |
 | Registration / donation buttons | `actions` in `site.ts`. While `href` is `null`, `ActionButton` renders a "Bientôt" button with a tooltip. Set the URL to activate it. |
+| Volunteer and partner forms (Netlify Forms) | `src/components/InvolvementForm.astro`, used on `/comment-aider` |
+| Race page details (courses, practical info, regulation button, missing details of each distance) | Hidden until they are known: set `showRaceDetails` to `true` in `site.ts` |
 | Race data (date, distances…) | `src/content/editions/2027.md` |
 | News articles | `src/content/news/` |
 | Colours, buttons, layout utilities | `src/styles/global.css` (CSS variables `--c-*`) |
@@ -66,7 +68,7 @@ npm run regulation:pdf  # regenerate the regulation PDF (needs Google Chrome)
 - **Placeholders**: in pages, use `<Todo label="…" />` (it renders a yellow `[À compléter : …]`). In the regulation HTML, use `<span class="todo">…</span>`. Never fill a placeholder with a guess.
 - **Whitespace gotcha**: when a line of text ends and the next line starts with an inline tag (`<a>`, `<strong>`…), Astro drops the space between them. End the first line with `{' '}`. After a build, check `dist/` for glued words.
 - Accessibility: meaningful `alt` text (empty for decorative images), visible focus, links that open a new tab say so in a visually hidden text, and pages must work without JavaScript, except small enhancements.
-- Mobile first: check every visual change at about 375 px and at desktop width (header breakpoint: 1060 px).
+- Mobile first: check every visual change at about 375 px and at desktop width (header breakpoint: 1160 px).
 - When the regulation HTML changes, regenerate the PDF and commit both files.
 
 ## Verifying changes

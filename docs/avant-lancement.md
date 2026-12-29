@@ -13,18 +13,18 @@ Dernière mise à jour : 21 décembre 2026.
 - [ ] Déployer le site sur Netlify (compte, import du dépôt `heros-invisibles/website`, premier déploiement).
 - [x] Ajouter le fichier `netlify.toml` au dépôt (build, version de Node, en-têtes de sécurité).
 - [ ] Activer la détection des formulaires dans Netlify et configurer la notification e-mail vers `herosinvisibles@proton.me`.
-- [ ] Envoyer un message de test via le formulaire de contact et vérifier sa réception (y compris dans les spams Proton).
+- [ ] Envoyer un message de test via chaque formulaire (contact, bénévole, partenaire) et vérifier sa réception (y compris dans les spams Proton).
 - [ ] Réserver le nom de domaine chez OVHcloud, le brancher sur Netlify et vérifier que le HTTPS fonctionne.
 - [ ] Mettre à jour l'URL du site dans `astro.config.mjs` avec le domaine définitif.
 
 ### Mentions légales et confidentialité
 
-- [ ] Ajouter le **numéro RNA** de l'association (`src/config/site.ts`).
-- [ ] Vérifier et compléter l'**adresse postale de Netlify** (hébergeur) dans les mentions légales.
+- [x] Ajouter le **numéro RNA** de l'association (`src/config/site.ts`).
+- [x] Vérifier et compléter l'**adresse postale de Netlify** (hébergeur) dans les mentions légales.
 - [ ] Page Confidentialité :
-  - [ ] indiquer que les messages du formulaire sont stockés chez Netlify (États-Unis) ;
+  - [x] indiquer que les messages du formulaire sont stockés chez Netlify (États-Unis) ;
   - [ ] fixer une **durée de conservation** des messages ;
-  - [ ] nommer les prestataires (Perf Event, Monetico) avec un lien vers leurs politiques de confidentialité.
+  - [x] nommer les prestataires (Perf Event, Monetico) avec un lien vers leurs politiques de confidentialité.
 - [ ] Faire relire les mentions légales et la confidentialité par une personne compétente.
 
 ### Contenu sensible
@@ -34,7 +34,7 @@ Dernière mise à jour : 21 décembre 2026.
 
 ### Page La course
 
-Compléter ou masquer chaque information manquante :
+Seules les distances (5 km et 10 km) sont affichées. « Les parcours » et « Infos pratiques » (avec le bouton du règlement) sont **masqués** et remplacés par « Plus d'informations à venir ». Une heure, un tarif, un dénivelé ou un âge ajouté dans `src/content/editions/2027.md` s'affiche tout seul. Pour les réafficher : `showRaceDetails: true` dans `src/config/site.ts`, une fois ces informations complétées :
 
 - [ ] Heure de départ de chaque distance.
 - [ ] Tarifs.
@@ -50,7 +50,7 @@ Compléter ou masquer chaque information manquante :
 
 Le règlement est un PDF (`public/documents/reglement-course-2027.pdf`), généré depuis `regulation/reglement-2027.html` avec `npm run regulation:pdf`. C'est une version provisoire : les passages à compléter sont surlignés en jaune. Soit on le complète, soit on retire temporairement le bouton « Règlement de la course » (encart Infos pratiques de la page La course).
 
-- [ ] Numéro RNA.
+- [x] Numéro RNA.
 - [ ] Horaires de départ, lieu de départ et d'arrivée, routes ouvertes ou fermées, ravitaillements.
 - [ ] Valider les âges minimum et les règles licence / PPS / certificat médical avec la FFA pour la saison 2027.
 - [ ] Tarifs, date de clôture, nombre maximum de participants, inscription sur place ou non.
@@ -74,7 +74,8 @@ Le règlement est un PDF (`public/documents/reglement-course-2027.pdf`), génér
 Ces éléments ont déjà un affichage d'attente propre sur le site (boutons « Bientôt », emplacement de carte).
 
 - [ ] **Lien d'inscription Perf Event** : à renseigner dans `src/config/site.ts` (`actions.registration.href`).
-- [ ] **Lien de don Monetico** : à renseigner dans `src/config/site.ts` (`actions.donation.href`), et configurer la redirection vers `/dons/merci`.
+- [x] **Lien de don Monetico** : renseigné dans `src/config/site.ts` (`actions.donation.href`).
+- [ ] Configurer chez Monetico la redirection vers `/dons/merci` après un don.
 - [ ] Mention de **déduction fiscale** sur les dons : seulement si l'éligibilité de l'association est confirmée.
 - [ ] **Tracés GPX** du 5 km et du 10 km, pour afficher la carte des parcours.
 - [ ] Mettre en place **Decap CMS** pour que les 3 éditeurs puissent publier des articles (OAuth GitHub, comptes, 2FA).
@@ -84,6 +85,6 @@ Ces éléments ont déjà un affichage d'attente propre sur le site (boutons « 
 
 - [ ] Logo avec fond (seule la version transparente a été fournie).
 - [ ] Remettre l'onglet **Actualités** dans le menu quand il y aura plusieurs articles.
-- [ ] Partenaires, page bénévoles, galerie photo après la course, newsletter : à décider.
+- [ ] Galerie photo après la course, newsletter : à décider.
 - [ ] Lien vers la page de **résultats** Perf Event après la course (`src/config/site.ts`, `links.results`).
 - [ ] Statistiques de visite sans cookies (Plausible ou Umami).

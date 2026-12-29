@@ -29,11 +29,18 @@ export const site = {
       comingSoon: 'Les inscriptions ouvriront bientôt : c’est ici que vous pourrez vous inscrire.',
     },
     donation: {
-      // TODO: set to the Monetico Online Asso donation page URL
-      href: null,
+      href: 'https://www.monetico-online-asso.com/soutenir-lassociation-heros-invisibles/page-de-don',
       comingSoon: 'Le don en ligne arrive bientôt : c’est ici que vous pourrez soutenir l’association.',
     },
   } satisfies Record<string, { href: string | null; comingSoon: string }>,
+
+  /**
+   * Race page: set to true once the details are known, to show the courses and
+   * practical info (including the regulation button) again.
+   * While false, the distances only list the details already known, followed by
+   * "Plus d’informations à venir".
+   */
+  showRaceDetails: false as boolean,
 
   links: {
     // TODO: replace with the Perf Event results page URL after the race
@@ -43,10 +50,10 @@ export const site = {
   },
 
   legal: {
-    publisher: 'Julie, présidente de l’association',
-    rna: '[À compléter : numéro RNA]',
+    publisher: 'Julie Moreau, présidente de l’association',
+    rna: 'W732012470',
     address: '166 allée des Treilles, 73490 La Ravoire',
-    host: 'Netlify, Inc. — San Francisco, États-Unis — netlify.com [À vérifier : adresse postale exacte]',
+    host: 'Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis — netlify.com',
   },
 } as const;
 
@@ -55,5 +62,6 @@ export const nav = [
   { href: '/course', label: 'La course' },
   { href: '/association', label: 'L’association' },
   { href: '/comprendre-la-bipolarite', label: 'Comprendre la bipolarité' },
+  { href: '/comment-aider', label: 'Comment aider ?' },
   { href: '/contact', label: 'Contact' },
 ] as const;

@@ -11,6 +11,7 @@ Dernière mise à jour : 14 décembre 2026.
 - **Présidente et fondatrice** : Julie, sœur d'Hugo. Elle est directrice de la publication du site et signe le texte sur Hugo.
 - **Instagram** : [@heros.invisibles](https://www.instagram.com/heros.invisibles/).
 - **E-mail** : herosinvisibles@proton.me.
+- **Numéro RNA** : W732012470.
 - **Siège social** : 166 allée des Treilles, 73490 La Ravoire.
 - **Slogan** : « Courir pour une belle cause ».
 
@@ -19,6 +20,7 @@ Dernière mise à jour : 14 décembre 2026.
 - **Date** : dimanche 16 mai 2027.
 - **Lieu** : La Ravoire (73).
 - **Distances** : 5 km et 10 km.
+- **Après la course** : bibliothèque vivante sur la santé mentale (témoignages de personnes vivant avec un trouble psychique), à la Halle Henri Salvador, ouverte à tout le monde.
 - **Fréquence** : une seule course par an. Chaque année est modélisée comme une « édition ».
 
 ## Stack technique
@@ -50,9 +52,15 @@ Dernière mise à jour : 14 décembre 2026.
 | Besoin | Prestataire | Intégration au site |
 |---|---|---|
 | Inscriptions et chronométrage | Perf Event | Lien vers leur formulaire (intégration à confirmer) |
-| Dons | Monetico Online Asso (conseillé par la banque) | Lien vers leur page de don |
+| Dons | Monetico Online Asso (conseillé par la banque) | Lien vers leur page de don (actif) |
 
-En attendant les réponses des prestataires, les boutons « S’inscrire » et « Faire un don » sont affichés en mode « Bientôt » (badge et bulle d’explication). Il suffira de renseigner les URL dans `src/config/site.ts` (`actions`) pour les activer. Questions en cours : [questions-prestataires.md](questions-prestataires.md).
+En attendant la réponse de Perf Event, le bouton « S’inscrire » est affiché en mode « Bientôt » (badge et bulle d’explication). Il suffira de renseigner l'URL dans `src/config/site.ts` (`actions`) pour l'activer. Questions en cours : [questions-prestataires.md](questions-prestataires.md).
+
+## Page « Comment aider ? »
+
+- Trois façons d'aider : faire un don, devenir bénévole, devenir partenaire. Pas d'adhésion en ligne (décision du 29 décembre 2026).
+- **Bénévoles** : uniquement pour la Course des Héros, personnes majeures avec le permis de conduire.
+- Deux formulaires Netlify distincts : `benevole` et `partenaire`.
 
 ## Identité visuelle
 
@@ -83,9 +91,8 @@ Les couleurs du maillot sont des approximations relevées sur photo : à remplac
 - [ ] Informations pratiques de la course : horaires, lieu exact de départ et d'arrivée, tarifs, âge minimum, retrait des dossards, parking, ravitaillements.
 - [ ] Tracés GPX du 5 km et du 10 km.
 - [ ] Textes : présentation de l'association, reformulation de la page « Comprendre la bipolarité » à faire valider.
-- [ ] Mentions légales : numéro RNA.
 - [ ] Calendrier : date de mise en ligne, date d'ouverture des inscriptions.
 - [ ] Deuxième owner de l'organisation GitHub.
 - [ ] Logo avec fond (seule la version transparente a été fournie).
-- [ ] Partenaires, page bénévoles, galerie photo, newsletter : à décider.
-- [ ] Réponses de Perf Event et de Monetico.
+- [ ] Galerie photo, newsletter : à décider.
+- [ ] Réponses de Perf Event.

@@ -7,7 +7,7 @@ import { site } from '../../config/site';
   <header class="page-header">
     <div class="container">
       <h1>Contact</h1>
-      <p class="lead">Une question sur la course, l’association ou un partenariat ? Écrivez-nous.</p>
+      <p class="lead">Une question sur la course ou l’association ? Écrivez-nous.</p>
     </div>
   </header>
 
@@ -30,7 +30,6 @@ import { site } from '../../config/site';
         <select id="subject" name="subject">
           <option>La course</option>
           <option>L’association</option>
-          <option>Partenariat</option>
           <option>Demande de retrait d’une photo</option>
           <option>Autre</option>
         </select>
@@ -55,33 +54,6 @@ import { site } from '../../config/site';
 </BaseLayout>
 
 <style>
-  .form {
-    display: grid;
-    gap: 0.4rem;
-  }
-  .form label {
-    font-weight: 600;
-    margin-top: 0.8rem;
-  }
-  .form input,
-  .form select,
-  .form textarea {
-    font: inherit;
-    padding: 0.7rem 0.9rem;
-    border: 1.5px solid rgb(63 94 74 / 0.45);
-    border-radius: 10px;
-    background: #fff;
-  }
-  .form button {
-    justify-self: start;
-    margin-top: 1rem;
-    cursor: pointer;
-  }
-  .form__privacy {
-    font-size: 0.9rem;
-    color: var(--c-encre-soft);
-    margin-top: 1rem;
-  }
   .alt-contact {
     margin-top: 2.5rem;
   }
